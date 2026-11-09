@@ -1,0 +1,407 @@
+@layer components {
+  /* The neighbourhood illustration is a map invitation, never a substitute for directions. */
+  /* Answers and contact stay straightforward after the animated story. */
+  .enquiryForm {
+    display: flex;
+    flex-direction: column;
+    margin-top: 23px;
+  }
+  .enquiryForm label {
+    font-size: 10px;
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+  .enquiryForm select {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid #d7cce7;
+    border-radius: 9px;
+    background: #fdfcff;
+    color: var(--ink);
+    padding: 12px;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  @media (min-width: 900px) {
+    .enquiryForm label {
+      font-size: 12px;
+    }
+    .enquiryForm select {
+      font-size: 14px;
+      min-height: 52px;
+    }
+  }/* Plan your visit: a light, airy section with the intro on the left and the WhatsApp form card on the right. */
+  .visitSection {
+    --visit-ink: #1d1a33;
+    --visit-text: #5f5a74;
+    --visit-accent: #b066b3;
+    --visit-soft: #f3e4f4;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 40px 0;
+    background: linear-gradient(120deg, #fdfaff 0%, #faf3fb 55%, #f7ecf8 100%);
+    font-family: var(--font-ui);
+  }
+  /* Soft dot grid in the lower-left corner. */
+  .visitSection::before {
+    content: "";
+    position: absolute;
+    left: 3%;
+    bottom: 9%;
+    z-index: -1;
+    width: 72px;
+    height: 72px;
+    background-image: radial-gradient(#e0c7e2 1.6px, transparent 1.8px);
+    background-size: 18px 18px;
+  }
+  .visitInner {
+    display: grid;
+    /* minmax(0, …) lets the column shrink below its content's natural width on small phones. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    width: min(1240px, calc(100% - var(--page-gutter) * 2));
+    margin-inline: auto;
+  }
+
+  .visitEyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #5c5770;
+  }
+  .visitEyebrow::after {
+    content: "";
+    width: 64px;
+    height: 2px;
+    border-radius: 2px;
+    background: #b989c8;
+  }
+  .visitTitle {
+    margin-top: 12px;
+    font-family: var(--font-ui);
+    font-size: clamp(34px, 8vw, 52px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--visit-ink);
+  }
+  .visitTitleLine,
+  .visitTitleAccent {
+    display: block;
+  }
+  .visitTitleLine {
+    position: relative;
+    width: fit-content;
+  }
+  .visitTitleAccent {
+    color: var(--visit-accent);
+  }
+  .visitTitleAway {
+    position: relative;
+    display: inline-block;
+  }
+  .visitTitle svg {
+    position: absolute;
+    overflow: visible;
+    fill: none;
+    stroke: #b878b8;
+    stroke-linecap: round;
+  }
+  .visitSpark {
+    right: -0.62em;
+    top: -0.12em;
+    width: 0.55em;
+    height: 0.55em;
+    stroke-width: 3;
+  }
+  .visitTitleAway svg {
+    left: -0.1em;
+    right: -0.35em;
+    bottom: -0.38em;
+    width: calc(100% + 0.45em);
+    height: 0.42em;
+    stroke-width: 2.6;
+    vector-effect: non-scaling-stroke;
+  }
+  .visitTitleAway svg path {
+    vector-effect: non-scaling-stroke;
+  }
+  .visitLead {
+    max-width: 34em;
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--visit-text);
+  }
+  .visitPhoneIcon,
+  .visitFormIcon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    border-radius: 50%;
+    background: var(--visit-soft);
+    color: var(--visit-accent);
+  }
+  .visitSection svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .visitPhone {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: fit-content;
+    margin-top: 24px;
+  }
+  .visitPhoneIcon {
+    width: 42px;
+    height: 42px;
+  }
+  .visitPhoneIcon svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    stroke: none;
+  }
+  /* "Give us a call": soft rings pulse out from the circle and the handset rings every few seconds. */
+  .visitPhoneIcon {
+    position: relative;
+    isolation: isolate;
+  }
+  .visitPhoneIcon::before,
+  .visitPhoneIcon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 50%;
+    background: #e9c6ec;
+    animation: visit-phone-pulse 2.4s ease-out infinite;
+    pointer-events: none;
+  }
+  .visitPhoneIcon::after {
+    animation-delay: 1.2s;
+  }
+  .visitPhoneIcon svg {
+    transform-origin: 50% 60%;
+    animation: visit-phone-ring 3.2s ease-in-out infinite;
+  }
+  /* A short ring (a few quick tilts), then a pause. */
+  @media (hover: hover) and (pointer: fine) {
+    .visitPhone:hover .visitPhoneIcon {
+      background: #ecd3ee;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .visitPhoneIcon::before,
+  .visitPhoneIcon::after,
+  .visitPhoneIcon svg {
+      animation: none;
+    }
+    .visitPhoneIcon::before,
+  .visitPhoneIcon::after {
+      opacity: 0;
+    }
+  }
+  .visitPhone small {
+    display: block;
+    font-size: 13px;
+    color: var(--visit-text);
+  }
+  .visitPhone strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--visit-ink);
+  }
+
+  /* The form card. */
+  .visitForm {
+    align-self: center;
+    width: 100%;
+    max-width: 470px;
+    justify-self: center;
+    padding: 24px 22px;
+    border: 1px solid #f1e8f3;
+    border-radius: 26px;
+    background: #fff;
+    box-shadow: 0 30px 60px -36px #8a4f9a66;
+  }
+  .visitFormHeading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .visitFormIcon {
+    width: 50px;
+    height: 50px;
+  }
+  .visitFormIcon svg {
+    width: 26px;
+    height: 26px;
+  }
+  .visitFormHeading h3 {
+    flex: 1;
+    font-family: var(--font-ui);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--visit-ink);
+  }
+  .visitFormBadge {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--visit-soft);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--visit-accent);
+  }
+  .visitMissing {
+    margin-top: 14px;
+    font-size: 14.5px;
+    color: #b0476f;
+  }
+  .visitWhatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 20px;
+    padding: 0 20px 0 18px;
+    border-radius: 12px;
+    background: linear-gradient(100deg, #b36fb4, #a865aa);
+    box-shadow: 0 10px 22px -16px #8a3f8f;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    transition: filter 0.2s, transform 0.2s;
+  }
+  .visitWhatsapp svg {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    fill: currentColor;
+    stroke: none;
+  }
+  .visitNote {
+    margin-top: 14px;
+    font-size: 14.5px;
+    color: var(--visit-text);
+  }
+
+  @media (min-width: 700px) {
+    .visitForm {
+      padding: 26px 32px;
+    }
+  }
+  @media (min-width: 1000px) {
+    .visitSection {
+      padding: 44px 0 48px;
+    }
+    .visitInner {
+      grid-template-columns: minmax(0, 600px) minmax(0, 470px);
+      justify-content: center;
+      align-items: center;
+      gap: 56px;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .visitWhatsapp:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+    .visitPhone:hover strong {
+      color: var(--visit-accent);
+    }
+  }
+
+  /* Small phones (up to ~400px): keep the form heading, dropdowns and button on one line each. */
+  @media (max-width: 400px) {
+    .visitForm {
+      padding: 20px 16px;
+    }
+    .visitFormHeading {
+      gap: 10px;
+    }
+    .visitFormIcon {
+      width: 42px;
+      height: 42px;
+      flex: none;
+    }
+    .visitFormIcon svg {
+      width: 22px;
+      height: 22px;
+    }
+    .visitFormHeading h3 {
+      font-size: 20px;
+      white-space: nowrap;
+    }
+    .visitFormBadge {
+      flex: none;
+      padding: 5px 10px;
+      font-size: 10px;
+    }
+    .visitWhatsapp {
+      gap: 10px;
+      padding: 0 14px;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+  }
+  /* The narrowest phones: the "On WhatsApp" pill moves under the heading instead of overflowing. */
+  @media (max-width: 350px) {
+    .visitFormHeading {
+      flex-wrap: wrap;
+      row-gap: 6px;
+    }
+    .visitFormBadge {
+      margin-left: 52px;
+    }
+  }
+  @keyframes visit-phone-pulse {
+    from {
+      scale: 1;
+      opacity: 0.7;
+    }
+    to {
+      scale: 1.9;
+      opacity: 0;
+    }
+  }
+  @keyframes visit-phone-ring {
+    0%,
+    32%,
+    100% {
+      rotate: 0deg;
+    }
+    4%,
+    12%,
+    20% {
+      rotate: -14deg;
+    }
+    8%,
+    16%,
+    24% {
+      rotate: 14deg;
+    }
+    28% {
+      rotate: -6deg;
+    }
+  }
+}

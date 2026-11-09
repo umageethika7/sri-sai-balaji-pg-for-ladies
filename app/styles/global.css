@@ -1,0 +1,406 @@
+/* Site-wide base styles: tokens, fonts, resets, page-level state classes and Leaflet overrides. Component styles live in each component's .module.css. */
+@font-face {
+  font-family: "Lato";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/lato-400-italic.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/lato-400-normal.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/assets/fonts/lato-700-normal.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Bodoni Moda";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/bodoni-moda-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/dm-sans-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/dm-sans-medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/dm-sans-semibold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/dm-sans-bold.woff2") format("woff2");
+}:root {
+  --surface-grain: url("/assets/textures/fine-grain.svg");
+  /*
+   * Brand pink. #bc88bf (light) is kept for large text, icons, lines and soft fills; on white it is
+   * only 2.8:1, too light for small text. Small pink text on white and pink buttons with white text
+   * use --pink-deep (4.6:1, passes WCAG AA). Small pink text on the tinted section backgrounds
+   * (#f1e9fb, #f3e4f4, #fcfbff) and button hovers use --pink-deeper (about 5:1).
+   */
+  --pink: #bc88bf;
+  --pink-deep: #9b5f9f;
+  --pink-deeper: #864f8a;
+  --font-brand: "Bodoni Moda", Georgia, serif;
+  --font-sans: "Gill Sans", "Gill Sans MT", "Lato", sans-serif;
+  /* Header and hero type; --font-display (Playfair Display) is set by next/font in app/layout.tsx. */
+  --font-ui: "DM Sans", "Lato", sans-serif;
+  --ink: #24212d;
+  --muted: #6e697a;
+  --violet: #6843e9;
+  /* Sampled from the bedsheet in the hero photo; white text on it is 4.77:1. */
+  --brand-lavender: #8f6491;
+  --lilac: #eee8ff;
+  --lime: #dcf48c;
+  --paper: #fcfbff;
+  --line: #ded9e8;
+  --header-height: 74px;
+  --page-gutter: 22px;
+  --radius: 20px;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 16px);
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+body,
+button,
+input,
+select {
+  font-family: var(--font-sans);
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+select,
+input {
+  font: inherit;
+}
+button,
+a,
+summary {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  color: inherit;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+button {
+  border: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+}
+p {
+  line-height: 1.6;
+}
+h1,
+h2,
+h3 {
+  font-weight: 500;
+}
+h2 {
+  font-size: clamp(44px, 11.5vw, 66px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+h2 em {
+  font-style: normal;
+  color: var(--violet);
+}
+address {
+  font-style: normal;
+  line-height: 1.65;
+}
+[hidden] {
+  display: none !important;
+}
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 5px;
+}
+@keyframes whatsapp-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -18px;
+  }
+}
+@keyframes arrow-bob {
+  50% {
+    transform: translateY(4px);
+  }
+}
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Motion is progressive enhancement; content never depends on it. */
+@media (max-width: 350px) {
+  :root {
+    --page-gutter: 17px;
+    --header-height: 68px;
+  }
+}
+@media (min-width: 600px) {
+  :root {
+    --page-gutter: 36px;
+  }
+}
+@media (min-width: 900px) {
+  :root {
+    --header-height: 92px;
+    --page-gutter: 54px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+*:before,
+*:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.basic-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+  padding: 16px;
+  font-size: 12px;
+  background: var(--lilac);
+}
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes arrival-in {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+@keyframes arrival-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.chapter-story--enhanced {
+  height: var(--chapter-travel);
+}
+@keyframes gallery-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+#room-dialog-description {
+  margin-top: 12px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.55;
+  color: #5f5a74;
+}
+@keyframes room-enquiry-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes facilities-spin {
+  from {
+    --spin: 0deg;
+  }
+  to {
+    --spin: 360deg;
+  }
+}
+@keyframes facilities-settle {
+  0%,
+  70% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes facilities-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes facilities-grow {
+  from {
+    scale: 0;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes facilities-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes location-pulse {
+  from {
+    scale: 1;
+    opacity: 0.55;
+  }
+  to {
+    scale: 2.6;
+    opacity: 0;
+  }
+}
+@keyframes visit-phone-pulse {
+  from {
+    scale: 1;
+    opacity: 0.7;
+  }
+  to {
+    scale: 1.9;
+    opacity: 0;
+  }
+}
+@keyframes visit-phone-ring {
+  0%,
+  32%,
+  100% {
+    rotate: 0deg;
+  }
+  4%,
+  12%,
+  20% {
+    rotate: -14deg;
+  }
+  8%,
+  16%,
+  24% {
+    rotate: 14deg;
+  }
+  28% {
+    rotate: -6deg;
+  }
+}
+
+/* Typed custom properties so the facilities orbit can animate its angle. */
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -90deg;
+}
+@property --spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}

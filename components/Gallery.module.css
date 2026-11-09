@@ -1,0 +1,392 @@
+@layer components {
+  .icon {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }/*
+   * Gallery: a two-column grid of photo cards and a photo lightbox.
+   * Palette is limited to #ffffff, #f3e4f4 and #bc88bf (with alpha variants of #bc88bf).
+   */
+  .gallerySection {
+    --g-white: #ffffff;
+    --g-soft: #f3e4f4;
+    --g-accent: #bc88bf;
+    padding: 48px 0;
+    background: var(--g-white);
+    font-family: var(--font-ui);
+  }
+  .galleryInner {
+    width: min(1240px, calc(100% - var(--page-gutter) * 2));
+    margin-inline: auto;
+  }
+
+  .galleryHeader {
+    max-width: 720px;
+    margin: 0 auto 28px;
+    text-align: center;
+  }
+  .galleryEyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--g-accent);
+  }
+  .galleryEyebrow::before,
+  .galleryEyebrow::after {
+    content: "";
+    width: 56px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--g-accent);
+  }
+  .gallerySection h2 {
+    margin-top: 10px;
+    font-family: var(--font-ui);
+    font-size: clamp(32px, 6vw, 46px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--g-accent);
+  }
+  .gallerySection h2 em {
+    font-style: normal;
+    color: var(--g-accent);
+  }
+  .galleryLead {
+    margin-top: 10px;
+    font-size: 15.5px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--g-accent);
+  }
+
+  .galleryGrid {
+    display: grid;
+    gap: 20px;
+  }
+  .galleryCard {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--g-soft);
+    border-radius: 18px;
+    background: var(--g-white);
+    box-shadow: 0 14px 30px -24px #bc88bf;
+  }
+  .galleryCardImage {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--g-soft);
+  }
+  /* Every card shares one 16:10 frame; landscape photos fill it. */
+  .galleryCardImage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Tall building photos: one shared portrait frame, close to both photos' own shape,
+     so they fill it with no side space and both cards in the row stay equal. */
+  .galleryCardImagePortrait {
+    aspect-ratio: 470 / 555;
+  }
+
+  .galleryCardBadge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px 7px 10px;
+    border-radius: 999px;
+    background: var(--g-white);
+    box-shadow: 0 6px 16px -10px #bc88bf;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--g-accent);
+  }
+  .galleryCardBadge svg {
+    width: 17px;
+    height: 17px;
+  }
+  .gallerySection svg,
+  .galleryModal svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .galleryCardInfo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+  }
+  .galleryCardIcon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--g-soft);
+    color: var(--g-accent);
+  }
+  .galleryCardIcon svg {
+    width: 24px;
+    height: 24px;
+  }
+  .galleryCardText {
+    flex: 1;
+    min-width: 0;
+  }
+  .galleryCardText h3 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-ui);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--g-accent);
+  }
+  /* Exactly two lines, so every card has the same height. */
+  .galleryCardText p {
+    display: -webkit-box;
+    min-height: 2.9em;
+    margin-top: 3px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--g-accent);
+  }
+  .galleryCardView {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+    padding: 4px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--g-accent);
+    cursor: pointer;
+  }
+  .galleryCardArrow {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--g-accent);
+    color: var(--g-white);
+    transition: transform 0.2s;
+  }
+  .galleryCardArrow svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2.4;
+  }
+  .galleryCardView:focus-visible {
+    outline: 3px solid var(--g-accent);
+    outline-offset: 3px;
+  }
+
+  /* Lightbox. */
+  .galleryModal {
+    --g-white: #ffffff;
+    --g-soft: #f3e4f4;
+    --g-accent: #bc88bf;
+    width: min(1040px, calc(100% - 24px));
+    max-height: calc(100svh - 24px);
+    margin: auto;
+    padding: 16px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 20px;
+    background: var(--g-white);
+    font-family: var(--font-ui);
+  }
+  .galleryModal:not([open]) {
+    display: none;
+  }
+  .galleryModal[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: gallery-modal-in 0.25s ease-out;
+  }
+  .galleryModal::backdrop {
+    background: #bc88bfb3;
+    backdrop-filter: blur(6px);
+  }
+  .galleryModalTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .galleryModalTitle {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--g-accent);
+  }
+  .galleryModalCount {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--g-accent);
+  }
+  .galleryModalButton {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--g-soft);
+    border-radius: 50%;
+    background: var(--g-white);
+    color: var(--g-accent);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .galleryModalButton svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2.3;
+  }
+  .galleryModalButton:focus-visible {
+    outline: 3px solid var(--g-accent);
+    outline-offset: 2px;
+  }
+  .galleryModalStage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    border-radius: 14px;
+    background: var(--g-soft);
+  }
+  .galleryModalStage img {
+    width: 100%;
+    height: auto;
+    max-height: calc(100svh - 230px);
+    object-fit: contain;
+    border-radius: 14px;
+  }
+  .galleryModalPrev,
+  .galleryModalNext {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    box-shadow: 0 6px 18px -8px #bc88bf;
+  }
+  .galleryModalPrev {
+    left: 12px;
+  }
+  .galleryModalNext {
+    right: 12px;
+  }
+  .galleryModalThumbs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    overflow-x: auto;
+  }
+  .galleryModalThumbs button {
+    flex: none;
+    width: 72px;
+    height: 52px;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: var(--g-soft);
+    opacity: 0.6;
+    cursor: pointer;
+    transition: opacity 0.2s, border-color 0.2s;
+  }
+  .galleryModalThumbs button[aria-current="true"] {
+    border-color: var(--g-accent);
+    opacity: 1;
+  }
+  .galleryModalThumbs img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Narrow cards (phones and two-column tablets): View Photos gets its own line. */
+  @media (max-width: 1099px) {
+    .galleryCardInfo {
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .galleryCardView {
+      width: 100%;
+      justify-content: flex-end;
+    }
+  }
+  @media (min-width: 800px) {
+    .galleryGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+  }
+  @media (min-width: 1000px) {
+    .gallerySection {
+      padding: 64px 0;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .galleryCardView:hover .galleryCardArrow {
+      transform: translateX(3px);
+    }
+    .galleryModalButton:hover {
+      background: var(--g-accent);
+      color: var(--g-white);
+    }
+    .galleryModalThumbs button:hover {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .galleryModal[open] {
+      animation: none;
+    }
+    .galleryCardArrow {
+      transition: none;
+    }
+  }
+
+  /* Single-column phones: three lines, so longer descriptions are never cut off. */
+  @media (max-width: 599px) {
+    .galleryCardText p {
+      min-height: 4.35em;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+    }
+  }
+  @keyframes gallery-modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}

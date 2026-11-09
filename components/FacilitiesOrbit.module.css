@@ -1,0 +1,411 @@
+@layer components {
+  /* Interactive facilities: four icons on a dotted arc above a floating card. */
+
+  /* Registered so the angles animate, letting each icon travel along the curve. */
+  /* Extra turn added to every icon during the arrival spin. */
+  .facilitiesOrbit {
+    --orbit-violet: #bc88bf;
+    position: relative;
+    container-type: inline-size;
+    width: 100%;
+    max-width: 440px;
+    margin: 36px auto 0;
+    font-family: var(--font-ui);
+  }
+  /* cqw here measures .facilities-orbit (the nearest container above). */
+  .facilitiesStage {
+    --active-size: clamp(50px, 11.5cqw, 58px);
+    position: relative;
+    /* Slightly taller than 2:1 so the card fits inside the arc; the arc stretches to match. */
+    aspect-ratio: 2 / 1.08;
+  }
+  .facilitiesArc {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .facilitiesArc path {
+    fill: none;
+    stroke: #cdb3f2;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 1 7;
+    vector-effect: non-scaling-stroke;
+  }
+  .facilitiesArc circle {
+    fill: #c9a6f2;
+  }
+
+  /*
+   * Icons ride an ellipse centred at (300, 215) in the 600×300 arc box, with
+   * radii 250×165: -90deg is the top, -180deg and 0deg the two ends. While
+   * spinning, an icon passing below the ends fades out behind the card.
+   */
+  .facilitiesIcon {
+    position: absolute;
+    left: calc(50% + cos(var(--angle) + var(--spin)) * 41.667%);
+    top: calc(71.667% + sin(var(--angle) + var(--spin)) * 55%);
+    z-index: 1;
+    opacity: clamp(0, calc(1 - sin(var(--angle) + var(--spin)) * 4), 1);
+    display: grid;
+    place-items: center;
+    width: var(--active-size);
+    height: var(--active-size);
+    padding: 0;
+    border: 1px solid #eadcfb;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 10px 22px -14px #6a2bd080;
+    color: var(--orbit-violet);
+    transform: translate(-50%, -50%) scale(0.78);
+    transition:
+      --angle 0.75s cubic-bezier(0.45, 0.05, 0.25, 1),
+      transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+      background 0.4s ease,
+      box-shadow 0.4s ease,
+      color 0.3s ease;
+  }
+  /* A dashed halo rings every icon. */
+  .facilitiesIcon::before {
+    content: "";
+    position: absolute;
+    inset: -8%;
+    border: 1px dashed #dcc8f7;
+    border-radius: 50%;
+    transition: border-color 0.4s ease;
+  }
+  .facilitiesIcon svg {
+    width: 40%;
+    height: 40%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .facilitiesIcon[aria-pressed="true"] {
+    z-index: 2;
+    border-color: transparent;
+    background: linear-gradient(150deg, #bc88bf, #bc88bf);
+    box-shadow:
+      0 0 0 4px #ffffff,
+      0 10px 22px -8px #bc88bf;
+    color: #fff;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  /* A larger invisible hit area keeps the small icons easy to tap. */
+  .facilitiesIcon::after {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+  }
+  .facilitiesIcon[aria-pressed="true"]::before {
+    inset: -13%;
+    border-color: #c9a6f2;
+  }
+  /* Small diamond under the centre icon, pointing at the card. */
+  .facilitiesPointer {
+    position: absolute;
+    left: 50%;
+    top: calc(16.667% + var(--active-size) / 2 + 10px);
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: #bc88bf;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .facilitiesCard {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px;
+    width: 64%;
+    margin: -12.5cqw auto 0;
+    padding: 16px 10px 8px;
+    border: 1px solid #efe8fb;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 24px 44px -32px #4b2a9a;
+    text-align: center;
+  }
+  .facilitiesCopy {
+    display: grid;
+  }
+  .facilitiesEntry {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+      opacity 0.35s ease,
+      transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+      visibility 0s linear 0.35s;
+  }
+  .facilitiesEntry[data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0.08s, 0.08s, 0s;
+  }
+  .facilitiesTitle {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1d1650;
+  }
+  .facilitiesText {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #6b6a8a;
+  }
+  .facilitiesArrow {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 6px 16px -8px #6a2bd066;
+    color: var(--orbit-violet);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .facilitiesArrow svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .facilitiesDots {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+  }
+  /* Each dot keeps a 24px touch target around an 8px mark. */
+  .facilitiesDots button {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: none;
+  }
+  .facilitiesDots button::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e3d8f7;
+    transition:
+      background 0.35s ease,
+      transform 0.35s ease;
+  }
+  .facilitiesDots button[aria-current="true"]::after {
+    background: var(--orbit-violet);
+    transform: scale(1.15);
+  }
+
+  /*
+   * Entrance: the arc fades in and the card rises. An icon that wraps to the
+   * other end is remounted, so it grows in there.
+   */
+  :global(.motion-ready) .facilitiesOrbit .facilitiesArc,
+  :global(.motion-ready) .facilitiesOrbit .facilitiesCard {
+    opacity: 0;
+  }
+  :global(.motion-ready) .facilitiesOrbit:not(:global(.is-visible)) .facilitiesIcon {
+    scale: 0;
+  }
+  :global(.motion-ready) .facilitiesOrbit:global(.is-visible) .facilitiesArc {
+    animation: facilities-fade 0.9s ease both;
+  }
+  :global(.motion-ready) .facilitiesOrbit:global(.is-visible) .facilitiesIcon {
+    animation: facilities-grow 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s backwards;
+  }
+  :global(.motion-ready) .facilitiesOrbit:global(.is-visible) .facilitiesCard {
+    animation: facilities-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s both;
+  }
+  /* Arrival spin: one clockwise turn, then the card shows the default facility. */
+  :global(.motion-ready) .facilitiesOrbit:global(.is-spinning) .facilitiesIcon {
+    animation: facilities-spin 1.6s cubic-bezier(0.45, 0.05, 0.25, 1) both;
+  }
+  :global(.motion-ready) .facilitiesOrbit:global(.is-spinning) .facilitiesCopy {
+    animation: facilities-settle 1.6s ease both;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .facilitiesIcon:not([aria-pressed="true"]):hover {
+      transform: translate(-50%, -50%) scale(0.86);
+      box-shadow: 0 12px 26px -12px #6a2bd099;
+    }
+    .facilitiesIcon:not([aria-pressed="true"]):hover::before {
+      border-color: #c9a6f2;
+    }
+    .facilitiesArrow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -8px #6a2bd080;
+    }
+  }
+
+  /* Permanent caption under the card, between thin lines, level with the arc's end dots. */
+  .facilitiesCaption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #1d1650;
+  }
+  .facilitiesCaption::before,
+  .facilitiesCaption::after {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: #c9a6f2;
+  }
+
+  /*
+   * Wide enough: the card sits inside the arc, below the top and side icons and
+   * clear of the end icons (the stage is 54cqw tall, so 24cqw is 44% down it).
+   */
+  @container (min-width: 440px) {
+    .facilitiesCard {
+      position: absolute;
+      top: 24cqw;
+      left: 0;
+      right: 0;
+      width: 54%;
+      margin: 0 auto;
+      gap: 2px;
+      padding: 10px 6px 0;
+      border-radius: 14px;
+    }
+    .facilitiesArrow {
+      width: 26px;
+      height: 26px;
+    }
+    .facilitiesArrow svg {
+      width: 13px;
+      height: 13px;
+    }
+    .facilitiesTitle {
+      font-size: 14px;
+    }
+    .facilitiesText {
+      margin-top: 2px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .facilitiesDots button {
+      height: 20px;
+    }
+    .facilitiesCaption {
+      margin-top: -4.4cqw;
+      font-size: 11px;
+    }
+  }
+
+  /* Narrow widths: the card sits just below the arc, wider so the text keeps a comfortable measure. */
+  @container (max-width: 420px) {
+    .facilitiesCard {
+      width: 84%;
+      margin-top: -6cqw;
+      gap: 2px;
+      padding: 14px 6px 6px;
+    }
+    .facilitiesArrow {
+      width: 30px;
+      height: 30px;
+    }
+    .facilitiesText {
+      font-size: 12.5px;
+    }
+  }
+  @media (min-width: 1100px) {
+    .facilitiesOrbit {
+      margin: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .facilitiesIcon,
+  .facilitiesPointer,
+  .facilitiesEntry,
+  .facilitiesDots button::after,
+  .facilitiesArrow {
+      transition: none;
+    }
+    .facilitiesOrbit .facilitiesArc,
+  .facilitiesOrbit .facilitiesCard {
+      opacity: 1 !important;
+      animation: none !important;
+    }
+    .facilitiesOrbit .facilitiesIcon,
+  .facilitiesOrbit .facilitiesCopy {
+      scale: none !important;
+      animation: none !important;
+    }
+  }
+  @keyframes facilities-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes facilities-grow {
+    from {
+      scale: 0;
+    }
+    to {
+      scale: 1;
+    }
+  }
+  @keyframes facilities-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes facilities-spin {
+    from {
+      --spin: 0deg;
+    }
+    to {
+      --spin: 360deg;
+    }
+  }
+  @keyframes facilities-settle {
+    0%,
+    70% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+}

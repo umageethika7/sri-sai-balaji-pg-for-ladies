@@ -1,0 +1,32 @@
+/*
+ * Tailwind CSS v4 entry point.
+ *
+ * Preflight (Tailwind's reset) is intentionally not imported: the site ships
+ * its own base styles, and Preflight would restyle headings, lists, buttons
+ * and borders. Theme tokens and utilities are available for new work.
+ *
+ * Site-wide base styles (styles/global.css) and every component CSS Module live in the `components` layer, in their original
+ * cascade order, so any Tailwind utility class added to an element can
+ * override them.
+ */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "./styles/global.css" layer(components);
+@import "leaflet/dist/leaflet.css" layer(components);
+
+/* Brand tokens, mirrored from :root in styles/global.css (bg-violet, text-ink, font-brand…). */
+@theme {
+  --color-ink: #24212d;
+  --color-muted: #6e697a;
+  --color-violet: #6843e9;
+  --color-lilac: #eee8ff;
+  --color-lime: #dcf48c;
+  --color-lavender: #8f6491;
+  --color-paper: #fcfbff;
+  --color-line: #ded9e8;
+  --font-brand: "Bodoni Moda", Georgia, serif;
+  --font-sans: "Gill Sans", "Gill Sans MT", "Lato", sans-serif;
+}

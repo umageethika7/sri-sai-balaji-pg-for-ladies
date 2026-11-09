@@ -1,0 +1,148 @@
+@layer components {
+  .wrap {
+    width: min(1240px, calc(100% - var(--page-gutter) * 2));
+    margin-inline: auto;
+  }.localArea {
+    font-family: var(--font-sans, "Gill Sans", "Gill Sans MT", sans-serif);
+  }
+  .localArea {
+    padding-block: 70px 62px;
+  }
+  @media (min-width: 700px) {
+    .localArea {
+      display: grid;
+      grid-template-columns: 0.85fr 1.3fr;
+      column-gap: 45px;
+      padding-block: 100px 90px;
+      align-items: start;
+    }
+  }/* Location: intro and contact cards on the left, a lavender-tinted map on the right. */
+  .localArea {
+    --loc-purple: #bc88bf;
+    --loc-ink: #1d1650;
+    --loc-text: #6b6a8a;
+    font-family: var(--font-ui);
+  }
+
+  .locationBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: #f1e9fb;
+    color: var(--pink-deeper);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .locationBadge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .localArea h2 {
+    margin-top: 16px;
+    font-family: var(--font-ui);
+    font-size: clamp(32px, 8vw, 40px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--loc-ink);
+  }
+  .localArea h2 em {
+    font-style: normal;
+    color: #bc88bf;
+  }
+  .locationLead {
+    max-width: 26em;
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--loc-text);
+  }
+
+  .locationFacts {
+    display: grid;
+    gap: 14px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .locationFacts li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    border: 1px solid #ebe7f3;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 12px 28px -26px #2f2f66;
+  }
+  .locationFactIcon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--loc-purple);
+    color: #fff;
+  }
+  .locationFactIcon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  /* The pin is a filled glyph. */
+  .locationFacts li:first-child .locationFactIcon svg {
+    fill: currentColor;
+    stroke: none;
+  }
+  .locationFacts h3 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--loc-ink);
+  }
+  .locationFacts address,
+  .locationFacts p {
+    margin-top: 4px;
+    font-size: 14.5px;
+    font-style: normal;
+    line-height: 1.65;
+    color: var(--loc-text);
+  }
+  .locationFactLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 32px;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pink-deep);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .locationFactLink:hover {
+      color: var(--pink-deeper);
+    }
+  }
+
+  @media (min-width: 700px) {
+    .localArea {
+      align-items: stretch;
+      column-gap: 48px;
+    }
+    .localArea h2 {
+      font-size: clamp(34px, 3vw, 42px);
+    }
+  }
+}

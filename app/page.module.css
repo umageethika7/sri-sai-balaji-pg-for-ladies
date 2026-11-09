@@ -1,0 +1,159 @@
+@layer components {
+  .skipLink {
+    position: fixed;
+    top: -100px;
+    left: 20px;
+    z-index: 150;
+    background: var(--ink);
+    color: #fff;
+    padding: 14px;
+  }
+  .skipLink:focus {
+    top: 8px;
+  }
+  /*  Floating WhatsApp button: icon only, gently bobbing, visible on every part of the page.  */
+  /* Hidden while the mobile menu is open, so it doesn't peek above the menu's Contact Us bar. */
+  :global(.menu-open) .whatsappFloat {
+    visibility: hidden;
+  }
+  .whatsappFloat {
+    position: fixed;
+    right: 17px;
+    bottom: calc(17px + env(safe-area-inset-bottom));
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    /* A bare pink WhatsApp icon with no circle behind it; a soft lavender shadow lifts it off the page. */
+    background: none;
+    color: #bc88bf;
+    filter: drop-shadow(0 4px 10px rgb(122 74 138 / 0.3));
+    animation: whatsapp-float 1.6s ease-in-out infinite;
+    transition:
+      color 0.2s,
+      opacity 0.3s,
+      visibility 0.3s;
+  }
+  .whatsappFloat svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+  /* Hidden while the footer (which has its own WhatsApp link) is on screen. */
+  .whatsappFloat:global(.is-hidden) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  @media (min-width: 900px) {
+    .whatsappFloat {
+      width: 58px;
+      height: 58px;
+      bottom: 25px;
+      right: 25px;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .whatsappFloat:hover {
+      color: var(--pink-deep);
+      animation-play-state: paused;
+    }
+  }
+
+  /* A short brand entrance gives the first heading time to paint before revealing. */
+  .arrival {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-content: center;
+    gap: 35px;
+    background: #fcfbff;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.35s ease,
+      visibility 0.35s;
+  }
+  :global(.intro-loading) .arrival {
+    visibility: visible;
+    opacity: 1;
+  }
+  .arrivalBrand {
+    text-align: center;
+    color: #bc88bf;
+  }
+  .arrivalBrand > span {
+    display: block;
+    font: 500 29px/1.1 var(--font-brand);
+    letter-spacing: -0.04em;
+  }
+  .arrivalBrand strong {
+    display: block;
+    font: 500 68px/1.1 var(--font-brand);
+    letter-spacing: -0.065em;
+  }
+  .arrivalBrand small {
+    display: block;
+    color: var(--pink-deeper);
+    font-size: 8px;
+    letter-spacing: 0.23em;
+    margin-top: 19px;
+  }
+  :global(.intro-loading) .arrivalBrand {
+    animation: arrival-in 0.45s both;
+  }
+  .arrivalLine {
+    display: block;
+    width: 130px;
+    height: 1px;
+    margin: auto;
+    background: #f3e4f4;
+    overflow: hidden;
+  }
+  .arrivalLine::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #bc88bf;
+    transform-origin: left;
+    animation: arrival-progress 0.6s ease both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .arrival {
+      display: none;
+    }
+  }
+  @keyframes whatsapp-float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -18px;
+    }
+  }
+  @keyframes arrival-in {
+    from {
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+      transform: none;
+    }
+  }
+  @keyframes arrival-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}

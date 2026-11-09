@@ -1,0 +1,32 @@
+{
+  "name": "sri-sai-balaji-pg",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sri Sai Balaji Luxury PG for Ladies website",
+  "packageManager": "yarn@4.14.1",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "@heroicons/react": "^2.2.0",
+    "leaflet": "1.9.4",
+    "next": "16.4.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/leaflet": "1.9",
+    "@types/node": "24",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3"
+  }
+}

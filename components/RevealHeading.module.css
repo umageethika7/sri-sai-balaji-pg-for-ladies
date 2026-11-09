@@ -1,0 +1,34 @@
+@layer components {
+  /* Only headings that have entered the viewport begin their letter sequence. */
+  .textWord {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .textLetter {
+    display: inline-block;
+  }
+  :global(.motion-ready) .textReveal .textLetter {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) rotateX(-30deg);
+    filter: blur(9px);
+  }
+  :global(.motion-ready) .textReveal:global(.is-revealed) .textLetter {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+    transition:
+      opacity 1.25s ease,
+      transform 1.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 1.5s ease;
+    transition-delay: calc(var(--letter) * 32ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.motion-ready) .textReveal .textLetter,
+  .textLetter {
+      transform: none !important;
+      opacity: 1 !important;
+      filter: none !important;
+      transition: none !important;
+    }
+  }
+}

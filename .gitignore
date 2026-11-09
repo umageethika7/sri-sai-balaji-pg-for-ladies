@@ -1,0 +1,66 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+.DS_Store
+.env*
+
+# Yarn
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+.pnp.*
+
+# Local design archives and research
+design/
+research/
+
+# Uncompressed source assets; the website uses WebP and WOFF2
+public/assets/photos/*.png
+public/assets/photos/*.jpg
+public/assets/fonts/*.ttf
+!.env.example
+
+# Build and deployment
+/build/
+/dist/
+/.turbo/
+/.cache/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Testing and coverage
+/coverage/
+/test-results/
+/playwright-report/
+
+# Environment and secrets
+*.pem
+*.key
+*.p12
+*.pfx
+service-account*.json
+credentials*.json
+
+# IDE and editor files
+.idea/
+.history/
+.vscode/*.code-workspace
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo

@@ -1,0 +1,112 @@
+@layer components {
+  /* 404 page: centred brand, message and links back into the site, in the site's pink palette. */
+  .notFound {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 16px;
+    text-align: center;
+    background: #fff;
+    font-family: var(--font-ui);
+    color: #4a4560;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+    color: #bc88bf;
+    text-align: left;
+  }
+  .brandIcon {
+    width: 40px;
+    height: 40px;
+  }
+  .brand > span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font: 500 26px/1.05 var(--font-display);
+  }
+  .brand > span > span {
+    white-space: nowrap;
+  }
+  .brand em {
+    font-style: normal;
+  }
+  .brand small {
+    font-family: var(--font-ui);
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--pink-deep);
+  }
+  .code {
+    font: 600 clamp(72px, 18vw, 120px) / 1 var(--font-display);
+    color: #f3e4f4;
+    -webkit-text-stroke: 1.5px #bc88bf;
+  }
+  .title {
+    margin-top: 12px;
+    font: 600 clamp(28px, 6vw, 40px) / 1.15 var(--font-display);
+    color: #2a2440;
+  }
+  .lead {
+    max-width: 30em;
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .home {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    margin-top: 28px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: var(--pink-deep);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .sections {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 520px;
+    margin-top: 28px;
+  }
+  .sections a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 1px solid #e6cfe7;
+    border-radius: 999px;
+    background: #f3e4f4;
+    color: #7a4e7d;
+    font-size: 14px;
+  }
+  .call {
+    margin-top: 28px;
+    font-size: 14px;
+  }
+  .call a {
+    color: #9b5f9f;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .home:hover {
+      background: var(--pink-deeper);
+    }
+    .sections a:hover {
+      border-color: #bc88bf;
+    }
+  }
+}

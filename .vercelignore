@@ -1,0 +1,10 @@
+design/
+research/
+README.md
+design-qa.md
+public/assets/README.md
+public/assets/fonts/*.ttf
+public/assets/photos/*.png
+public/assets/photos/*.jpg
+
+.env*
