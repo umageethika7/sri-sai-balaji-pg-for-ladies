@@ -44,17 +44,17 @@ export const DIRECTIONS_URL =
 
 export const WHATSAPP_URL = "https://wa.me/918883399299";
 /** General enquiry used by the FAQ, footer, floating button and the visit form before JavaScript runs. */
-export const WHATSAPP_GENERAL_URL = `${WHATSAPP_URL}?text=Hi%21%20I%20want%20to%20inquire%20about%20room%20availability%20at%20Sri%20Sai%20Balaji%20PG.%20Could%20you%20share%20the%20sharing%20options%2C%20rent%2C%20deposit%20details%20and%20a%20suitable%20time%20to%20visit%3F`;
+export const WHATSAPP_GENERAL_URL = `${WHATSAPP_URL}?text=Hi%21%20I%20want%20to%20inquire%20about%20room%20availability%20at%20Sri%20Sai%20Balaji%20Luxury%20𝐋𝐀𝐃𝐈𝐄𝐒%20𝐏𝐆.%20Could%20you%20share%20the%20sharing%20options%2C%20rent%2C%20deposit%20details%20and%20a%20suitable%20time%20to%20visit%3F`;
 
 export const roomWhatsAppUrl = (sharing: number) =>
-  `${WHATSAPP_URL}?text=Hi%21%20I%20want%20to%20inquire%20about%20a%20${sharing}-sharing%20room%20at%20Sri%20Sai%20Balaji%20PG.%20Could%20you%20share%20the%20availability%2C%20rent%2C%20deposit%20details%20and%20a%20suitable%20time%20to%20visit%3F`;
+  `${WHATSAPP_URL}?text=Hi%21%20I%20want%20to%20inquire%20about%20a%20${sharing}-sharing%20room%20at%20Sri%20Sai%20Balaji%20Luxury%20𝐋𝐀𝐃𝐈𝐄𝐒%20𝐏𝐆.%20Could%20you%20share%20the%20availability%2C%20rent%2C%20deposit%20details%20and%20a%20suitable%20time%20to%20visit%3F`;
 
 export const visitWhatsAppUrl = (room: string, timing: string) => {
   const preference =
     room === "Not sure yet"
-      ? "I want to inquire about rooms at Sri Sai Balaji PG and would like help choosing a sharing option."
-      : `I want to inquire about a ${room}-sharing room at Sri Sai Balaji PG.`;
-  const text = `Hi! ${preference} My move-in plan: ${timing.toLowerCase()}. Could you share the availability, rent, deposit details and a suitable time to visit?`;
+      ? "I want to inquire about rooms at Sri Sai Balaji 𝐋𝐀𝐃𝐈𝐄𝐒 𝐏𝐆 and would like help choosing a sharing option."
+      : `I want to inquire about a ${room}-sharing room at Sri Sai Balaji 𝐋𝐀𝐃𝐈𝐄𝐒 𝐏𝐆.`;
+  const text = `Hi! ${preference} My move-in plan ${timing.toLowerCase()}. Could you share the availability, rent, deposit details and a suitable time to visit?`;
   return `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
 };
 
